@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-204044-C4C8-UniformSchattenApproximationComparison",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5b295e312598e4960b9188959f489a77777281d6a833328b3bcb04c46f6a1b93",
+      "source": {
+        "revision": "7dafeab351346fd2ed9f3617c76e5170b8e7904f",
+        "path": "README.md",
+        "sha256": "e4904d38b3c4c27e5faafe8a5239b4d0f202cceb8c6daae80e22577bb498e0ce",
+        "authors": [
+          "Joscha Prochno",
+          "Michał Strzelecki"
+        ],
+        "locator": "Page ten, opening paragraph of the third subsection of Section One, Missing cases and conjectures. 第十页，第一节第三小节「缺失情形与猜想」的开篇段落。",
+        "prior_credit": "Prochno and Strzelecki proposed the comparison. They recall the general lower comparison and establish the upper comparison for target exponents at most the source exponent in Corollary four point two, using the Gelfand number estimates of Hinrichs, Prochno and Vybíral.\nProchno 和 Strzelecki 提出这项比较，回顾了普遍成立的下界方向，并用 Hinrichs、Prochno 和 Vybíral 的 Gelfand 数估计，在推论四点二中得到目标指数不大于源指数时的上界方向。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For every pair of exponents $0<p,q\\le\\infty$, do there exist positive constants $L_{p,q}$ and $U_{p,q}$ depending only on $p$ and $q$ such that the following holds for every positive integer $N$ and every integer $1\\le n\\le N^2$?\n\n$$\n\\begin{aligned}\nm_n(I_{p,q}^N)&=\\max\\{c_n(I_{p,q}^N),d_n(I_{p,q}^N)\\},\\\\\nL_{p,q}\\,m_n(I_{p,q}^N)&\\le a_n(I_{p,q}^N)\\le U_{p,q}\\,m_n(I_{p,q}^N).\n\\end{aligned}\n$$",
+          "title": "Uniform comparison of Schatten approximation numbers with Gelfand and Kolmogorov numbers",
+          "value": "The comparison would determine whether the larger of the two width quantities controls the order of the approximation numbers uniformly over all matrix sizes and indices at fixed exponents."
+        },
+        "zh": {
+          "statement": "对任意指数 $0<p,q\\le\\infty$，是否存在仅依赖于 $p$ 和 $q$ 的正常数 $L_{p,q}$ 和 $U_{p,q}$，使得对每个正整数 $N$ 以及每个满足 $1\\le n\\le N^2$ 的整数 $n$，下列比较都成立？\n\n$$\n\\begin{aligned}\nm_n(I_{p,q}^N)&=\\max\\{c_n(I_{p,q}^N),d_n(I_{p,q}^N)\\},\\\\\nL_{p,q}\\,m_n(I_{p,q}^N)&\\le a_n(I_{p,q}^N)\\le U_{p,q}\\,m_n(I_{p,q}^N).\n\\end{aligned}\n$$",
+          "title": "Schatten 类嵌入的逼近数与 Gelfand 数、Kolmogorov 数最大值的统一比较",
+          "value": "该猜想检验两种宽度量中较大的一种能否决定逼近数的量级，并要求在固定指数时对所有矩阵阶数和指标一致成立。"
+        }
+      }
+    }
+  }
 }
