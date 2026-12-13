@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of exponents $0<p,q\\le\\infty$, do there exist positive constants $L_{p,q}$ and $U_{p,q}$ depending only on $p$ and $q$ such that the following holds for every positive integer $N$ and every integer $1\\le n\\le N^2$?",
+      "id": "quantifiers",
+      "lean_fragment": "  let Exponent := Option {r : ℝ // 0 < r}\n  ∀ p q : Exponent,\n    ∃ lower upper : ℝ, 0 < lower ∧ 0 < upper ∧\n      ∀ N n : ℕ, 0 < N → 1 ≤ n → n ≤ N ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M_N(\\mathbb R)$ be the space of real $N\\times N$ matrices. For $0<r\\le\\infty$, let $S_r^N$ be this space with the Schatten norm or quasi-norm given by the singular values $\\sigma_j(A)$.\n\n$$\n\\|A\\|_{S_r}=\n\\begin{cases}\n\\left(\\sum_{j=1}^{N}\\sigma_j(A)^r\\right)^{1/r}, & 0<r<\\infty,\\\\\n\\max_{1\\le j\\le N}\\sigma_j(A), & r=\\infty .\n\\end{cases}\n$$",
+      "id": "schatten-gauges",
+      "lean_fragment": "        let M := Matrix (Fin N) (Fin N) ℝ\n        let gauge : Exponent → M → ℝ := fun exponent A =>\n          match exponent with\n          | none => ‖A‖\n          | some r =>\n            (∑ j ∈ Finset.range N,\n              ((Matrix.toEuclideanCLM (n := Fin N) (𝕜 := ℝ) A).toLinearMap.singularValues j : ℝ)\n                ^ r.val) ^ (1 / r.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_n(I_{p,q}^N)&=\\inf_{\\operatorname{rank}R<n}\\ \\sup_{\\|A\\|_{S_p}\\le1}\\|A-R(A)\\|_{S_q},\\\\",
+      "id": "approximation-number",
+      "lean_fragment": "        let approximation : ℝ :=\n          ⨅ R : {R : M →ₗ[ℝ] M // Module.finrank ℝ R.range < n},\n            ⨆ A : {A : M // gauge p A ≤ 1}, gauge q (A.1 - R.1 A.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "c_n(I_{p,q}^N)&=\\inf_{\\operatorname{codim}F<n}\\ \\sup_{\\substack{A\\in F\\\\\\|A\\|_{S_p}\\le1}}\\|A\\|_{S_q},\\\\",
+      "id": "gelfand-number",
+      "lean_fragment": "        let gelfand : ℝ :=\n          ⨅ F : {F : Submodule ℝ M // Module.finrank ℝ (M ⧸ F) < n},\n            ⨆ A : {A : M // A ∈ F.1 ∧ gauge p A ≤ 1}, gauge q A.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_n(I_{p,q}^N)&=\\inf_{\\operatorname{dim}E<n}\\ \\sup_{\\|A\\|_{S_p}\\le1}\\ \\inf_{B\\in E}\\|A-B\\|_{S_q}.",
+      "id": "kolmogorov-number",
+      "lean_fragment": "        let kolmogorov : ℝ :=\n          ⨅ E : {E : Submodule ℝ M // Module.finrank ℝ E < n},\n            ⨆ A : {A : M // gauge p A ≤ 1},\n              ⨅ B : E.1, gauge q (A.1 - (B : M))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nm_n(I_{p,q}^N)&=\\max\\{c_n(I_{p,q}^N),d_n(I_{p,q}^N)\\},\\\\\nL_{p,q}\\,m_n(I_{p,q}^N)&\\le a_n(I_{p,q}^N)\\le U_{p,q}\\,m_n(I_{p,q}^N).\n\\end{aligned}\n$$",
+      "id": "two-sided-comparison",
+      "lean_fragment": "        let width := max gelfand kolmogorov\n        lower * width ≤ approximation ∧ approximation ≤ upper * width",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7dafeab351346fd2ed9f3617c76e5170b8e7904f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition records the finite and infinite Schatten gauges and the three operator numbers for real square matrices. It makes the dependence of both positive comparison constants on the exponent pair explicit and includes the first and last indices.",
+      "credit": "Joscha Prochno and Michał Strzelecki posed the comparison in the opening paragraph of the third subsection of Section One. They recall the universal lower comparison and establish the remaining direction when the target exponent is at most the source exponent in Corollary four point two, using Gelfand number estimates of Hinrichs, Prochno and Vybíral. The paper also obtains comparability in the exponent ranges of Propositions seven point one and seven point three.",
+      "motivation": "The conjecture asks whether the larger of the two widths determines the order of linear approximation uniformly in matrix order and index once the source and target exponents are fixed.",
+      "statement": "For every pair of exponents $0<p,q\\le\\infty$, do there exist positive constants $L_{p,q}$ and $U_{p,q}$ depending only on $p$ and $q$ such that the following holds for every positive integer $N$ and every integer $1\\le n\\le N^2$?\n\n$$\n\\begin{aligned}\nm_n(I_{p,q}^N)&=\\max\\{c_n(I_{p,q}^N),d_n(I_{p,q}^N)\\},\\\\\nL_{p,q}\\,m_n(I_{p,q}^N)&\\le a_n(I_{p,q}^N)\\le U_{p,q}\\,m_n(I_{p,q}^N).\n\\end{aligned}\n$$",
+      "title": "Uniform comparison of Schatten approximation numbers with Gelfand and Kolmogorov numbers"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题给出实方阵的有限指数和无穷端点的 Schatten 范数或拟范数，并逐项定义三类算子数。命题明确两个正常数只依赖于指数对，指标范围包含首项和末项。",
+      "credit": "Joscha Prochno 和 Michał Strzelecki 在第一节第三小节开篇提出这一比较。他们回顾了普遍成立的下界，并援引 Hinrichs、Prochno 和 Vybíral 的 Gelfand 数估计，在推论四点二中得到目标指数不大于源指数时的上界。原论文的命题七点一和七点三也涵盖各自的指数范围。",
+      "motivation": "这个猜想询问在固定源指数与目标指数后，Gelfand 数和 Kolmogorov 数中的较大者能否决定逼近数的量级，并对所有矩阵阶数与指标一致成立。",
+      "statement": "对任意指数 $0<p,q\\le\\infty$，是否存在仅依赖于 $p$ 和 $q$ 的正常数 $L_{p,q}$ 和 $U_{p,q}$，使得对每个正整数 $N$ 以及每个满足 $1\\le n\\le N^2$ 的整数 $n$，下列比较都成立？\n\n$$\n\\begin{aligned}\nm_n(I_{p,q}^N)&=\\max\\{c_n(I_{p,q}^N),d_n(I_{p,q}^N)\\},\\\\\nL_{p,q}\\,m_n(I_{p,q}^N)&\\le a_n(I_{p,q}^N)\\le U_{p,q}\\,m_n(I_{p,q}^N).\n\\end{aligned}\n$$",
+      "title": "Schatten 类嵌入的逼近数与 Gelfand 数、Kolmogorov 数最大值的统一比较"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-204044-C4C8-UniformSchattenApproximationComparison",
+  "review_scope": {
+    "boundary_cases": "The positive exponent domain follows the definitions on pages three and fourteen. The comparison paragraph prints a non-strict lower endpoint at zero, for which those definitions supply no gauge. Infinity is the Euclidean operator norm. The index starts at one and includes the full matrix space dimension.",
+    "correspondence": {
+      "conclusion": "The approximation number lies between the lower constant times the larger width and the upper constant times that same width. The maximum uses the Gelfand and Kolmogorov numbers at the same exponents, order and index.",
+      "correspondence": "The exposition in the frozen manuscript specializes the paper’s three definitions to the real matrix identity. The Lean target encodes the same exponent domain, gauge branches, competitor classes, nesting of extrema, quantifier order and both inequalities.",
+      "definitions": "Sections One subsection one and Two subsection four define the real Schatten gauges and the operator numbers. For the identity on matrices the three nested extrema give precisely the approximation, restriction and quotient-distance quantities in the frozen target.",
+      "hypotheses": "The exponents range independently over positive reals and infinity. After fixing them the positive constants must work for every positive matrix order and every index between one and the dimension of the matrix space, inclusive.",
+      "reviewer": "site-review-WAnPQWaNkDvTSTMAoQF9taG7DHlHpN3zFI_BJSBB8Pk",
+      "scope": "This is the original unnumbered comparison. The numbered conjecture one point five independently requests a quantitative Kolmogorov lower bound in its restricted exponent range.",
+      "source_statement": "The opening paragraph of Section One, subsection three on page ten of the March 2021 preprint states two-sided comparability of approximation numbers and the maximum of the Gelfand and Kolmogorov numbers."
+    },
+    "dependencies": "The target imports Mathlib and defines the gauges and operator numbers within the proposition. The source interpretation uses singular values, the finite-dimensional quotient distance, the comparison notation and the rank axiom in the cited preprint.",
+    "domains": "All matrices are real and square. All linear maps and subspaces are over the real field. For each exponent the underlying matrix space is the same and the source and target gauges are evaluated separately.",
+    "nonvacuity": "Order one and index one are admissible and give each operator number equal to one for every exponent pair. The zero matrix belongs to each restricted source ball. The zero map, the full domain and the zero target subspace are admissible in the three respective outer infima.",
+    "preparer": "site-publication-7dafeab351346fd2ed9f3617c76e5170b8e7904f",
+    "reviewer": "site-review-WAnPQWaNkDvTSTMAoQF9taG7DHlHpN3zFI_BJSBB8Pk",
+    "source_sha256": "e4904d38b3c4c27e5faafe8a5239b4d0f202cceb8c6daae80e22577bb498e0ce",
+    "target_digest": "5b295e312598e4960b9188959f489a77777281d6a833328b3bcb04c46f6a1b93"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joscha Prochno",
+      "Michał Strzelecki"
+    ],
+    "locator": "Page ten, opening paragraph of the third subsection of Section One, Missing cases and conjectures. 第十页，第一节第三小节「缺失情形与猜想」的开篇段落。",
+    "path": "README.md",
+    "prior_credit": "Prochno and Strzelecki proposed the comparison. They recall the general lower comparison and establish the upper comparison for target exponents at most the source exponent in Corollary four point two, using the Gelfand number estimates of Hinrichs, Prochno and Vybíral.\nProchno 和 Strzelecki 提出这项比较，回顾了普遍成立的下界方向，并用 Hinrichs、Prochno 和 Vybíral 的 Gelfand 数估计，在推论四点二中得到目标指数不大于源指数时的上界方向。",
+    "revision": "7dafeab351346fd2ed9f3617c76e5170b8e7904f",
+    "sha256": "e4904d38b3c4c27e5faafe8a5239b4d0f202cceb8c6daae80e22577bb498e0ce"
+  },
+  "source_digest": "e4904d38b3c4c27e5faafe8a5239b4d0f202cceb8c6daae80e22577bb498e0ce",
+  "sources": {
+    "README.md": {
+      "sha256": "e4904d38b3c4c27e5faafe8a5239b4d0f202cceb8c6daae80e22577bb498e0ce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix.Norms.L2Operator\n\ndef wishpool_target_prop : Prop :=\n  let Exponent := Option {r : ℝ // 0 < r}\n  ∀ p q : Exponent,\n    ∃ lower upper : ℝ, 0 < lower ∧ 0 < upper ∧\n      ∀ N n : ℕ, 0 < N → 1 ≤ n → n ≤ N ^ 2 →\n        let M := Matrix (Fin N) (Fin N) ℝ\n        let gauge : Exponent → M → ℝ := fun exponent A =>\n          match exponent with\n          | none => ‖A‖\n          | some r =>\n            (∑ j ∈ Finset.range N,\n              ((Matrix.toEuclideanCLM (n := Fin N) (𝕜 := ℝ) A).toLinearMap.singularValues j : ℝ)\n                ^ r.val) ^ (1 / r.val)\n        let approximation : ℝ :=\n          ⨅ R : {R : M →ₗ[ℝ] M // Module.finrank ℝ R.range < n},\n            ⨆ A : {A : M // gauge p A ≤ 1}, gauge q (A.1 - R.1 A.1)\n        let gelfand : ℝ :=\n          ⨅ F : {F : Submodule ℝ M // Module.finrank ℝ (M ⧸ F) < n},\n            ⨆ A : {A : M // A ∈ F.1 ∧ gauge p A ≤ 1}, gauge q A.1\n        let kolmogorov : ℝ :=\n          ⨅ E : {E : Submodule ℝ M // Module.finrank ℝ E < n},\n            ⨆ A : {A : M // gauge p A ≤ 1},\n              ⨅ B : E.1, gauge q (A.1 - (B : M))\n        let width := max gelfand kolmogorov\n        lower * width ≤ approximation ∧ approximation ≤ upper * width\n",
+    "state": "preparing",
+    "target_digest": "5b295e312598e4960b9188959f489a77777281d6a833328b3bcb04c46f6a1b93"
+  },
+  "target_id": "proposition"
+}
