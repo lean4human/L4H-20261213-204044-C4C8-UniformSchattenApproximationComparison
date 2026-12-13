@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Section One subsection one and Section Two subsection four supply the positive finite domain despite the printed non-strict endpoint in the conjecture. The infinity endpoint and both index endpoints are included.",
+      "clause": "quantifiers",
+      "conclusion": "Fixing the exponents fixes the comparison constants for every subsequent order and index, as required by the paper’s subscripted comparison.",
+      "definitions": "The optional subtype assigns each positive real to a finite exponent and assigns the other constructor to infinity.",
+      "dependencies": "Section Two subsection one gives the parameter dependence of the constants. Theorems B and C display the one-based index range and the rank axiom handles larger indices.",
+      "hypotheses": "Both exponents separately range over the domain in the Schatten definitions. The index lies between one and the square of the order, inclusive.",
+      "nonvacuity": "Order one and index one satisfy the size conditions for every exponent pair, including pairs with an infinite exponent.",
+      "quantifiers": "First choose the full exponent pair, then two positive constants, then quantify over all positive orders and all admissible indices.",
+      "scope_and_credit": "The quantifiers interpret the unnumbered conjecture posed by Joscha Prochno and Michał Strzelecki on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix has zero gauge in both branches. Lean’s zero-based singular-value indices through order minus one cover the paper’s one-based list through the order.",
+      "clause": "schatten-gauges",
+      "conclusion": "The two branches give the same Schatten gauge as the paper, including the quasi-norm for a finite exponent below one.",
+      "definitions": "A finite exponent gives the unnormalized power sum of all singular values to the reciprocal power. The infinity branch is the Euclidean operator norm, equal to the largest singular value.",
+      "dependencies": "The real linear map associated with the matrix supplies singular values. The scoped Euclidean operator norm supplies the infinity branch.",
+      "hypotheses": "The matrix is square and real with positive order, and the finite branch supplies a strictly positive real exponent.",
+      "nonvacuity": "The order-one matrix with sole entry one has gauge one for every finite exponent and for infinity.",
+      "quantifiers": "After the order is chosen the same gauge definition applies to every matrix and is used at both the source and target exponents.",
+      "scope_and_credit": "The real matrix space and its Schatten gauge match the authors’ definitions on pages three and fourteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the zero map is the only allowed competitor. At the full matrix space dimension the strict rank cutoff still excludes the identity.",
+      "clause": "approximation-number",
+      "conclusion": "The Lean approximation value is the approximation number of the identity embedding in Section One subsection one.",
+      "definitions": "The approximation error is the target gauge of the input matrix minus its image under the competitor. The dimension of its range is its rank.",
+      "dependencies": "The operator quasi-norm in the paper is the supremum on the closed unit ball. Every linear endomorphism here is bounded by finite dimensionality.",
+      "hypotheses": "The competitor has rank strictly below the index. The source unit ball uses the source exponent and the error uses the target exponent.",
+      "nonvacuity": "The zero map is always admissible and the source ball contains the zero matrix. Continuity and finite-dimensional compactness give finite error suprema.",
+      "quantifiers": "For each index, take the infimum over admissible real linear maps of the supremum over the closed source unit ball.",
+      "scope_and_credit": "This is the approximation number used by the authors in the comparison on page ten, specialized to the identity on real matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one only the full domain has admissible codimension. At the last allowed index the zero subspace is excluded by strictness.",
+      "clause": "gelfand-number",
+      "conclusion": "The Lean Gelfand value is the infimum of the restricted operator quasi-norms in Section One subsection one.",
+      "definitions": "The dimension of the quotient by the domain subspace is its codimension. The restricted identity evaluates the target gauge on that subspace.",
+      "dependencies": "Finite-dimensional quotient dimension gives the codimension in the paper and the restricted operator gauge is evaluated on the restricted ball.",
+      "hypotheses": "The domain subspace has codimension strictly below the index. The matrix belongs both to the subspace and to the source unit ball.",
+      "nonvacuity": "The full domain is admissible for each positive index and every subspace contains the zero matrix. Its restricted source ball is compact.",
+      "quantifiers": "For each index, take the infimum over admissible domain subspaces of the supremum over their intersections with the source unit ball.",
+      "scope_and_credit": "This is the Gelfand number in the original comparison. The authors cite Hinrichs, Prochno and Vybíral for estimates used in Corollary four point two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the only target competitor is the zero subspace. At the final index the entire target is excluded by the strict dimension bound.",
+      "clause": "kolmogorov-number",
+      "conclusion": "The nested Lean extrema yield the Kolmogorov number of the identity in the paper’s equivalent quotient-distance formulation.",
+      "definitions": "The innermost infimum of the target gauge of the difference is the distance to the selected target subspace and gives the paper’s quotient gauge.",
+      "dependencies": "Section One subsection one explicitly gives this infimum, supremum and infimum order for the quotient distance between finite-dimensional quasi-normed spaces.",
+      "hypotheses": "A target subspace has dimension strictly below the index. The tested input matrix is in the source unit ball.",
+      "nonvacuity": "The zero target subspace is admissible and every selected target subspace contains zero. The distances are nonnegative and bounded on the source unit ball by the target gauge.",
+      "quantifiers": "The target-subspace infimum precedes the source-ball supremum. The infimum over the chosen target subspace follows the choice of a source matrix.",
+      "scope_and_credit": "The authors use this number in the unnumbered comparison and separately seek a particular lower bound for it in numbered Conjecture one point five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one all three equal the operator gauge of the identity, and the final index is included. Beyond the space dimension all three vanish by the rank axiom.",
+      "clause": "two-sided-comparison",
+      "conclusion": "Multiplying the maximum by the lower constant gives a lower bound on the approximation number, and multiplying it by the upper constant gives an upper bound on the approximation number.",
+      "definitions": "The intermediate width is the maximum of the Gelfand and Kolmogorov numbers for exactly the same identity embedding.",
+      "dependencies": "Section Two subsection two gives the universal lower comparison with constant one. Corollary four point two gives the upper comparison when the target exponent is at most the source exponent.",
+      "hypotheses": "The constants are positive and may depend only on the source and target exponents. All quantities are computed with the prescribed gauges and strict competitor cutoffs.",
+      "nonvacuity": "For order one and index one the three quantities equal one, so the constants must bound a positive comparison. In every positive order the first operator number is positive.",
+      "quantifiers": "The same order and index enter all three operator numbers. The two comparison constants apply uniformly for every admissible order and index at the fixed exponents.",
+      "scope_and_credit": "Prochno and Strzelecki explicitly conjectured this two-sided comparison on page ten. The registered Trureturing theorem establishes the distinct lower bound in numbered Conjecture one point five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "969b63325d89a224a06684a29f2e6cc5639a76d2b4eac51ccc183f234ec60b78",
+  "repository": "lean4human/L4H-20261213-204044-C4C8-UniformSchattenApproximationComparison",
+  "reviewer_operation": "site-review-WAnPQWaNkDvTSTMAoQF9taG7DHlHpN3zFI_BJSBB8Pk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening paragraph on page ten states a single comparison for real Schatten identity embeddings. The audit accounts for its exponent domain, the positive constants and their uniformity, the included indices, both gauge branches, and all three operator-number definitions with their exact strict cutoffs and nested extrema. Both comparison inequalities are represented by the final conjunction. The zero exponent is outside the gauge definitions on pages three and fourteen, infinity is present, and indices larger than the matrix space dimension give zero by the rank axiom on page twelve. The authors’ numbered conjectures are distinct statements with additional quantitative conclusions or restricted ranges.",
+  "source_digest": "e4904d38b3c4c27e5faafe8a5239b4d0f202cceb8c6daae80e22577bb498e0ce",
+  "target_id": "proposition"
+}
