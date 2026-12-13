@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5b295e312598e4960b9188959f489a77777281d6a833328b3bcb04c46f6a1b93",
-      "source": {
-        "revision": "7dafeab351346fd2ed9f3617c76e5170b8e7904f",
-        "path": "README.md",
-        "sha256": "e4904d38b3c4c27e5faafe8a5239b4d0f202cceb8c6daae80e22577bb498e0ce",
-        "authors": [
-          "Joscha Prochno",
-          "Michał Strzelecki"
-        ],
-        "locator": "Page ten, opening paragraph of the third subsection of Section One, Missing cases and conjectures. 第十页，第一节第三小节「缺失情形与猜想」的开篇段落。",
-        "prior_credit": "Prochno and Strzelecki proposed the comparison. They recall the general lower comparison and establish the upper comparison for target exponents at most the source exponent in Corollary four point two, using the Gelfand number estimates of Hinrichs, Prochno and Vybíral.\nProchno 和 Strzelecki 提出这项比较，回顾了普遍成立的下界方向，并用 Hinrichs、Prochno 和 Vybíral 的 Gelfand 数估计，在推论四点二中得到目标指数不大于源指数时的上界方向。"
-      },
       "reading": {
         "en": {
           "statement": "For every pair of exponents $0<p,q\\le\\infty$, do there exist positive constants $L_{p,q}$ and $U_{p,q}$ depending only on $p$ and $q$ such that the following holds for every positive integer $N$ and every integer $1\\le n\\le N^2$?\n\n$$\n\\begin{aligned}\nm_n(I_{p,q}^N)&=\\max\\{c_n(I_{p,q}^N),d_n(I_{p,q}^N)\\},\\\\\nL_{p,q}\\,m_n(I_{p,q}^N)&\\le a_n(I_{p,q}^N)\\le U_{p,q}\\,m_n(I_{p,q}^N).\n\\end{aligned}\n$$",
@@ -36,7 +23,44 @@
           "title": "Schatten 类嵌入的逼近数与 Gelfand 数、Kolmogorov 数最大值的统一比较",
           "value": "该猜想检验两种宽度量中较大的一种能否决定逼近数的量级，并要求在固定指数时对所有矩阵阶数和指标一致成立。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The positive exponent domain follows the definitions on pages three and fourteen. The comparison paragraph prints a non-strict lower endpoint at zero, for which those definitions supply no gauge. Infinity is the Euclidean operator norm. The index starts at one and includes the full matrix space dimension.",
+        "correspondence": {
+          "conclusion": "The approximation number lies between the lower constant times the larger width and the upper constant times that same width. The maximum uses the Gelfand and Kolmogorov numbers at the same exponents, order and index.",
+          "correspondence": "The exposition in the frozen manuscript specializes the paper’s three definitions to the real matrix identity. The Lean target encodes the same exponent domain, gauge branches, competitor classes, nesting of extrema, quantifier order and both inequalities.",
+          "definitions": "Sections One subsection one and Two subsection four define the real Schatten gauges and the operator numbers. For the identity on matrices the three nested extrema give precisely the approximation, restriction and quotient-distance quantities in the frozen target.",
+          "hypotheses": "The exponents range independently over positive reals and infinity. After fixing them the positive constants must work for every positive matrix order and every index between one and the dimension of the matrix space, inclusive.",
+          "reviewer": "site-review-WAnPQWaNkDvTSTMAoQF9taG7DHlHpN3zFI_BJSBB8Pk",
+          "scope": "This is the original unnumbered comparison. The numbered conjecture one point five independently requests a quantitative Kolmogorov lower bound in its restricted exponent range.",
+          "source_statement": "The opening paragraph of Section One, subsection three on page ten of the March 2021 preprint states two-sided comparability of approximation numbers and the maximum of the Gelfand and Kolmogorov numbers."
+        },
+        "dependencies": "The target imports Mathlib and defines the gauges and operator numbers within the proposition. The source interpretation uses singular values, the finite-dimensional quotient distance, the comparison notation and the rank axiom in the cited preprint.",
+        "domains": "All matrices are real and square. All linear maps and subspaces are over the real field. For each exponent the underlying matrix space is the same and the source and target gauges are evaluated separately.",
+        "evidence": {
+          "audit_sha256": "01ec7916642c323b02907beb113a372dae9ceec17d9efb0b4b7ce2929692cf98",
+          "owner_pull_request": 1,
+          "proposal_sha256": "969b63325d89a224a06684a29f2e6cc5639a76d2b4eac51ccc183f234ec60b78"
+        },
+        "nonvacuity": "Order one and index one are admissible and give each operator number equal to one for every exponent pair. The zero matrix belongs to each restricted source ball. The zero map, the full domain and the zero target subspace are admissible in the three respective outer infima.",
+        "preparer": "site-publication-7dafeab351346fd2ed9f3617c76e5170b8e7904f",
+        "reviewer": "site-review-WAnPQWaNkDvTSTMAoQF9taG7DHlHpN3zFI_BJSBB8Pk",
+        "source_sha256": "e4904d38b3c4c27e5faafe8a5239b4d0f202cceb8c6daae80e22577bb498e0ce",
+        "target_digest": "5b295e312598e4960b9188959f489a77777281d6a833328b3bcb04c46f6a1b93"
+      },
+      "source": {
+        "authors": [
+          "Joscha Prochno",
+          "Michał Strzelecki"
+        ],
+        "locator": "Page ten, opening paragraph of the third subsection of Section One, Missing cases and conjectures. 第十页，第一节第三小节「缺失情形与猜想」的开篇段落。",
+        "path": "README.md",
+        "prior_credit": "Prochno and Strzelecki proposed the comparison. They recall the general lower comparison and establish the upper comparison for target exponents at most the source exponent in Corollary four point two, using the Gelfand number estimates of Hinrichs, Prochno and Vybíral.\nProchno 和 Strzelecki 提出这项比较，回顾了普遍成立的下界方向，并用 Hinrichs、Prochno 和 Vybíral 的 Gelfand 数估计，在推论四点二中得到目标指数不大于源指数时的上界方向。",
+        "revision": "7dafeab351346fd2ed9f3617c76e5170b8e7904f",
+        "sha256": "e4904d38b3c4c27e5faafe8a5239b4d0f202cceb8c6daae80e22577bb498e0ce"
+      },
+      "state": "ready",
+      "target_digest": "5b295e312598e4960b9188959f489a77777281d6a833328b3bcb04c46f6a1b93"
     }
   }
 }
